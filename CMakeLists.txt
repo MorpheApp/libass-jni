@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(caption_ass_bridge VERSION 0.1.0 LANGUAGES C)
+project(caption_ass_bridge VERSION 0.1.1 LANGUAGES C)
 if(NOT ANDROID)
     message(FATAL_ERROR "Build with an Android NDK toolchain")
 endif()

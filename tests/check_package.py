@@ -5,12 +5,15 @@ import json
 from pathlib import Path
 import sys
 import tarfile
+import zipfile
 
 root = Path(sys.argv[1])
 source_path, = root.glob("libass-jni-*-source.tar.gz")
 native_path, = root.glob("libass-jni-*-native.tar.gz")
 checksums = {name: sha for sha, name in (line.split() for line in (root / "SHA256SUMS").read_text().splitlines())}
-for path in (source_path, native_path):
+aar_path, = root.glob("libass-jni-*.aar")
+pom_path, = root.glob("libass-jni-*.pom")
+for path in (source_path, native_path, aar_path, pom_path):
     assert hashlib.sha256(path.read_bytes()).hexdigest() == checksums[path.name]
 with tarfile.open(source_path) as source:
     names = set(source.getnames())
@@ -62,4 +65,19 @@ with tarfile.open(native_path) as binary:
         "consumer-rules.pro",
         "licenses/fribidi/COPYING",
     } <= names
+    with zipfile.ZipFile(aar_path) as aar:
+        aar_names = set(aar.namelist())
+        assert {"AndroidManifest.xml", "R.txt", "classes.jar", "proguard.txt"} <= aar_names
+        assert aar.read("classes.jar") == binary.extractfile("caption-ass-bridge.jar").read()
+        assert aar.read("proguard.txt") == binary.extractfile("consumer-rules.pro").read()
+        for name in names:
+            if name.startswith("lib/"):
+                assert aar.read("jni/" + name[len("lib/"):]) == binary.extractfile(name).read()
+            elif name.startswith("licenses/") or name in ("LICENSE", "LICENSES_THIRD_PARTY.md", "DISTRIBUTION.md"):
+                assert aar.read(name) == binary.extractfile(name).read()
+version = release["version"]
+assert aar_path.name == f"libass-jni-{version}.aar"
+assert pom_path.name == f"libass-jni-{version}.pom"
+pom = pom_path.read_text()
+assert f"<version>{version}</version>" in pom and "<packaging>aar</packaging>" in pom
 print("Paired source/native packaging: PASS")

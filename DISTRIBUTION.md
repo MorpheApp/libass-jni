@@ -10,7 +10,10 @@ After the builds and checks in the [README](README.md), `tools/package.py --out 
 
 - `libass-jni-<version>-native.tar.gz`: Java JAR, four-ABI native libraries, consumer rules, licenses and distribution instructions.
 - `libass-jni-<version>-source.tar.gz`: bridge sources, all ten locked upstream source archives, build/relink tools, licenses and four-ABI bridge object files.
-- `SHA256SUMS`: checksums for both archives.
+- `libass-jni-<version>.aar` and `libass-jni-<version>.pom`: the same Java classes, native libraries, consumer rules and licenses as an Android library.
+- `SHA256SUMS`: checksums for these files.
+
+A version tag also publishes the AAR to GitHub Packages as `app.morphe:libass-jni:<version>`. The matching source package stays on the GitHub release of that tag.
 
 The version comes from CMake. Both archives contain matching `release.json` metadata. `tests/check_package.py` checks their contents and checksums.
 

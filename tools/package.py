@@ -78,7 +78,7 @@ def main():
     binary[jar.name] = jar.read_bytes()
     for name in (
         "LICENSE",
-        "LICENSES.md",
+        "LICENSES_THIRD_PARTY.md",
         "DISTRIBUTION.md",
         "consumer-rules.pro",
     ):

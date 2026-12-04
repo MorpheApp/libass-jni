@@ -75,4 +75,4 @@ Frames are limited to 8192 pixels per dimension and 8 Mi pixels total, including
 
 System, embedded and supplied fonts are supported. Missing fonts can change layout. Video color-matrix compensation and HDR matching are not implemented.
 
-The original bridge and project code are copyright © 2026 itolkien and licensed under [GPLv3](LICENSE). Native dependencies retain their own licenses; see [licenses](LICENSES.md) and [distribution requirements](DISTRIBUTION.md).
+The original bridge and project code are copyright © 2026 itolkien and licensed under [GPLv3](LICENSE). Native dependencies retain their own licenses; see [licenses](LICENSES_THIRD_PARTY.md) and [distribution requirements](DISTRIBUTION.md).

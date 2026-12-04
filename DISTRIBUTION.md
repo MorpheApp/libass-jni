@@ -2,7 +2,7 @@
 
 The original bridge and project code are licensed under [GPLv3](LICENSE). Distributing binaries requires GPLv3-compliant Corresponding Source and any applicable Installation Information. Third-party components retain their own licenses.
 
-FriBidi is statically linked into `libass.so` and is licensed under LGPL-2.1-or-later. Linking the JNI bridge dynamically to `libass.so` does not remove those obligations. Other component terms are listed in [LICENSES.md](LICENSES.md).
+FriBidi is statically linked into `libass.so` and is licensed under LGPL-2.1-or-later. Linking the JNI bridge dynamically to `libass.so` does not remove those obligations. Other component terms are listed in [LICENSES_THIRD_PARTY.md](LICENSES_THIRD_PARTY.md).
 
 ## Release packages
 

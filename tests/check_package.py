@@ -18,7 +18,7 @@ with tarfile.open(source_path) as source:
     assert "bridge/README.md" in names
     assert "bridge/LICENSE" in names
     assert "bridge/THIRD_PARTY_LICENSES.md" not in names
-    license_text = source.extractfile("bridge/LICENSES.md").read()
+    license_text = source.extractfile("bridge/LICENSES_THIRD_PARTY.md").read()
     gpl_text = source.extractfile("bridge/LICENSE").read()
     assert b"GNU GENERAL PUBLIC LICENSE" in gpl_text
     assert b"Version 3, 29 June 2007" in gpl_text
@@ -36,7 +36,7 @@ with tarfile.open(source_path) as source:
         "tools/build.py",
         "tools/restore-sources.py",
         "tools/relink-test.py",
-        "LICENSES.md",
+        "LICENSES_THIRD_PARTY.md",
         "DISTRIBUTION.md",
     ):
         assert "bridge/" + name in names
@@ -48,7 +48,7 @@ with tarfile.open(native_path) as binary:
     assert release == source_release
     assert binary.extractfile("LICENSE").read() == gpl_text
     assert "THIRD_PARTY_LICENSES.md" not in names
-    assert binary.extractfile("LICENSES.md").read() == license_text
+    assert binary.extractfile("LICENSES_THIRD_PARTY.md").read() == license_text
     for name, sha in release["sha256"].items():
         assert hashlib.sha256(binary.extractfile(name).read()).hexdigest() == sha
     for abi in ("arm64-v8a", "armeabi-v7a", "x86", "x86_64"):

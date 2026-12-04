@@ -23,7 +23,7 @@ class LicenseMetadataTest(unittest.TestCase):
         text = (root / "LICENSE").read_text()
         self.assertIn("GNU GENERAL PUBLIC LICENSE", text)
         self.assertIn("Version 3, 29 June 2007", text)
-        self.assertIn("FriBidi", (root / "LICENSES.md").read_text())
+        self.assertIn("FriBidi", (root / "LICENSES_THIRD_PARTY.md").read_text())
         self.assertFalse((root / "THIRD_PARTY_LICENSES.md").exists())
 
     def test_source_packaging_includes_consolidated_license(self):
@@ -32,7 +32,7 @@ class LicenseMetadataTest(unittest.TestCase):
         package = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(package)
         sources = package.collect_sources(root)
-        self.assertEqual(sources["bridge/LICENSES.md"], (root / "LICENSES.md").read_bytes())
+        self.assertEqual(sources["bridge/LICENSES_THIRD_PARTY.md"], (root / "LICENSES_THIRD_PARTY.md").read_bytes())
         self.assertEqual(sources["bridge/LICENSE"], (root / "LICENSE").read_bytes())
 
 

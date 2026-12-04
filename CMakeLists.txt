@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.22)
+project(caption_ass_bridge VERSION 0.1.0 LANGUAGES C)
+if(NOT ANDROID)
+    message(FATAL_ERROR "Build with an Android NDK toolchain")
+endif()
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(CMAKE_SKIP_RPATH TRUE)
+add_library(ass SHARED IMPORTED)
+set_target_properties(ass PROPERTIES IMPORTED_LOCATION "${ASS_ROOT}/jni/${ANDROID_ABI}/libass.so")
+add_library(caption_ass_bridge SHARED src/main/c/bridge.c)
+target_include_directories(caption_ass_bridge PRIVATE "${ASS_ROOT}/include")
+target_compile_options(caption_ass_bridge PRIVATE -Wall -Wextra -Werror -fvisibility=hidden -fstack-protector-strong
+    "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=/src" "-ffile-prefix-map=${CMAKE_BINARY_DIR}=/build"
+    "-ffile-prefix-map=${ASS_ROOT}=/dependency" "-ffile-prefix-map=${CMAKE_ANDROID_NDK}=/ndk")
+target_link_options(caption_ass_bridge PRIVATE -Wl,-z,max-page-size=16384 -Wl,-z,relro -Wl,-z,now -Wl,--no-undefined -Wl,--build-id=sha1)
+target_link_libraries(caption_ass_bridge PRIVATE ass jnigraphics)

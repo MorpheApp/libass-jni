@@ -1,0 +1,82 @@
+{
+  "libass-android": {
+    "repository": "peerless2012/libass-android",
+    "commit": "0b3617ace00b12aea552d0974978ca7e05a0c488",
+    "url": "https://codeload.github.com/peerless2012/libass-android/tar.gz/0b3617ace00b12aea552d0974978ca7e05a0c488",
+    "file": "vendor/libass-android-0b3617ace00b12aea552d0974978ca7e05a0c488.tar.gz",
+    "sha256": "ef593b5a10d0cd77e72125b9433b1cefef2826899b5e6a7fc96a52af2ead22d3",
+    "bytes": 203580
+  },
+  "libass-cmake": {
+    "repository": "peerless2012/libass-cmake",
+    "commit": "bb90da1a1b13ed455d13a3d9d72c7ea9c177b34d",
+    "url": "https://codeload.github.com/peerless2012/libass-cmake/tar.gz/bb90da1a1b13ed455d13a3d9d72c7ea9c177b34d",
+    "file": "vendor/libass-cmake-bb90da1a1b13ed455d13a3d9d72c7ea9c177b34d.tar.gz",
+    "sha256": "142dcb6eb245c6335c0804c0fae19f8ca330cb3dfe84bd4aa05a3dc769422e59",
+    "bytes": 5825
+  },
+  "libass": {
+    "repository": "libass/libass",
+    "commit": "4a05d8127f525943ebf45fdc6497c9e665947f0d",
+    "url": "https://codeload.github.com/libass/libass/tar.gz/4a05d8127f525943ebf45fdc6497c9e665947f0d",
+    "file": "vendor/libass-4a05d8127f525943ebf45fdc6497c9e665947f0d.tar.gz",
+    "sha256": "3546ecc8748c62e100a9dd18e52ea2d17d7facedf89cfcad97000ad60b1bce2b",
+    "bytes": 351823
+  },
+  "expat": {
+    "repository": "libexpat/libexpat",
+    "commit": "12cf0b1f25f026a022fe728ad8f7e3d017285b80",
+    "url": "https://codeload.github.com/libexpat/libexpat/tar.gz/12cf0b1f25f026a022fe728ad8f7e3d017285b80",
+    "file": "vendor/expat-12cf0b1f25f026a022fe728ad8f7e3d017285b80.tar.gz",
+    "sha256": "0b53c69a66f94a3e6865f81ec353e6f4715554383848e5482d737c212d8dfccb",
+    "bytes": 8469593
+  },
+  "fontconfig": {
+    "repository": "fontconfig/fontconfig",
+    "commit": "0f236723a3c26bd9745e32ba2b3ee21e5f809295",
+    "url": "https://codeload.github.com/fontconfig/fontconfig/tar.gz/0f236723a3c26bd9745e32ba2b3ee21e5f809295",
+    "file": "vendor/fontconfig-0f236723a3c26bd9745e32ba2b3ee21e5f809295.tar.gz",
+    "sha256": "3e23f526b5fdb12d92a2b87ebcf2aba27ec9e75113a86f71d5b79ea1669df9bb",
+    "bytes": 667465
+  },
+  "freetype": {
+    "repository": "freetype/freetype",
+    "commit": "0a0221a1347e2f1e07c395263540026e9a0aa7c7",
+    "url": "https://codeload.github.com/freetype/freetype/tar.gz/0a0221a1347e2f1e07c395263540026e9a0aa7c7",
+    "file": "vendor/freetype-0a0221a1347e2f1e07c395263540026e9a0aa7c7.tar.gz",
+    "sha256": "11cd478953fc1d382f20a233b8e2aed6c31b47cbf0568c4bdb3334bcc1550698",
+    "bytes": 2517889
+  },
+  "fribidi": {
+    "repository": "fribidi/fribidi",
+    "commit": "68162babff4f39c4e2dc164a5e825af93bda9983",
+    "url": "https://codeload.github.com/fribidi/fribidi/tar.gz/68162babff4f39c4e2dc164a5e825af93bda9983",
+    "file": "vendor/fribidi-68162babff4f39c4e2dc164a5e825af93bda9983.tar.gz",
+    "sha256": "fa34a057a414c85f7e1f3c0fd717bc93d74d370ed474ef2feca90868b4938f72",
+    "bytes": 2144204
+  },
+  "harfbuzz": {
+    "repository": "harfbuzz/harfbuzz",
+    "commit": "36cb489cb02ce4b92099669ba9f9bea348eff93f",
+    "url": "https://codeload.github.com/harfbuzz/harfbuzz/tar.gz/36cb489cb02ce4b92099669ba9f9bea348eff93f",
+    "file": "vendor/harfbuzz-36cb489cb02ce4b92099669ba9f9bea348eff93f.tar.gz",
+    "sha256": "0afa12c8ef4bc4ffebd99e5d2a4a2c56dfe329c661feda08a9bc878b7352be89",
+    "bytes": 38408938
+  },
+  "libunibreak": {
+    "repository": "adah1972/libunibreak",
+    "commit": "3ce4bfa3129ff3738046a44a6db533d2ce25af2b",
+    "url": "https://codeload.github.com/adah1972/libunibreak/tar.gz/3ce4bfa3129ff3738046a44a6db533d2ce25af2b",
+    "file": "vendor/libunibreak-3ce4bfa3129ff3738046a44a6db533d2ce25af2b.tar.gz",
+    "sha256": "829dd89358b2096121af166b0f23a0236c4cc17456f5b6c5e68060838ae2cd50",
+    "bytes": 175581
+  },
+  "dlg": {
+    "repository": "nyorain/dlg",
+    "commit": "395ccad2c1e0daae535c4d20bb0a3f2424648e17",
+    "url": "https://codeload.github.com/nyorain/dlg/tar.gz/395ccad2c1e0daae535c4d20bb0a3f2424648e17",
+    "file": "vendor/dlg-395ccad2c1e0daae535c4d20bb0a3f2424648e17.tar.gz",
+    "sha256": "263a4a3777d9839e34cd41db988310659e0c00eab37beb7aedd30511a460133b",
+    "bytes": 837072
+  }
+}

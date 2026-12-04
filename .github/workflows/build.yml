@@ -1,0 +1,39 @@
+name: Build and verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: platform-tools
+      - name: Install build inputs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build autoconf automake libtool gettext autopoint gperf nasm pkg-config
+          sdkmanager 'ndk;28.2.13676358' 'platforms;android-36' 'build-tools;36.0.0' 'cmake;3.22.1'
+      - name: Build the pinned native stack twice
+        run: |
+          python tools/native.py --ndk "$ANDROID_HOME/ndk/28.2.13676358" --cmake "$ANDROID_HOME/cmake/3.22.1/bin/cmake" --out build/source-first
+          python tools/native.py --ndk "$ANDROID_HOME/ndk/28.2.13676358" --cmake "$ANDROID_HOME/cmake/3.22.1/bin/cmake" --out build/source-second
+      - name: Build four JNI bridges twice
+        run: |
+          python tools/build.py --ndk "$ANDROID_HOME/ndk/28.2.13676358" --native build/source-first --out build/first
+          python tools/build.py --ndk "$ANDROID_HOME/ndk/28.2.13676358" --native build/source-second --out build/second
+      - name: Verify source inputs and bridge
+        run: |
+          python tools/fetch-sources.py
+          bash tools/check.sh
+          python tools/relink-test.py --ndk "$ANDROID_HOME/ndk/28.2.13676358" --cmake "$ANDROID_HOME/cmake/3.22.1/bin/cmake"
+          python tools/package.py --out build/package-check
+          python tests/check_package.py build/package-check

@@ -37,7 +37,7 @@ def write_aar(path, binary):
         "AndroidManifest.xml": (
             '<?xml version="1.0" encoding="utf-8"?>\n'
             '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n'
-            '    package="io.github.itolkien.captionass">\n'
+            '    package="app.morphe.libass">\n'
             f'    <uses-sdk android:minSdkVersion="{MIN_SDK}" />\n'
             "</manifest>\n"
         ).encode(),
@@ -133,7 +133,7 @@ def main():
             str(jar),
             "-C",
             str(ROOT / "build/classes"),
-            "io",
+            "app",
         ],
         check=True,
     )

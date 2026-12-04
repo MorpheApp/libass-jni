@@ -1,1 +1,1 @@
--keep class io.github.itolkien.captionass.AssSession { *; }
+-keep class app.morphe.libass.AssSession { *; }

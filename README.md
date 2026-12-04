@@ -1,6 +1,6 @@
 # libass-jni
 
-[![Build and verify](https://github.com/itolkien/libass-jni/actions/workflows/build.yml/badge.svg)](https://github.com/itolkien/libass-jni/actions/workflows/build.yml)
+[![Build and verify](https://github.com/MorpheApp/libass-jni/actions/workflows/build.yml/badge.svg)](https://github.com/MorpheApp/libass-jni/actions/workflows/build.yml)
 
 Android JNI bindings for libass 0.17.5. Renders ASS/SSA subtitles into Android bitmaps; the application supplies media timestamps and presents the frames. No Kotlin, Media3 or GPU dependency is required.
 

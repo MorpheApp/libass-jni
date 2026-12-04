@@ -56,7 +56,7 @@ static char *bytes(JNIEnv *env, jbyteArray array, int limit, int *length) {
     return result;
 }
 
-JNIEXPORT jlong JNICALL Java_io_github_itolkien_captionass_AssSession_create(
+JNIEXPORT jlong JNICALL Java_app_morphe_libass_AssSession_create(
     JNIEnv *env, jclass cls, jbyteArray script, jobjectArray names, jobjectArray fonts) {
     (void)cls;
     int length = 0;
@@ -132,7 +132,7 @@ failed:
     return 0;
 }
 
-JNIEXPORT void JNICALL Java_io_github_itolkien_captionass_AssSession_destroy(JNIEnv *env,
+JNIEXPORT void JNICALL Java_app_morphe_libass_AssSession_destroy(JNIEnv *env,
                                                                              jclass cls,
                                                                              jlong handle) {
     (void)env;
@@ -167,7 +167,7 @@ static void paint(uint8_t *pixels, const AndroidBitmapInfo *frame, const ASS_Ima
     }
 }
 
-JNIEXPORT jint JNICALL Java_io_github_itolkien_captionass_AssSession_renderNative(
+JNIEXPORT jint JNICALL Java_app_morphe_libass_AssSession_renderNative(
     JNIEnv *env, jclass cls, jlong handle, jlong time, jobject bitmap, jint storage_width,
     jint storage_height) {
     (void)cls;
@@ -222,7 +222,7 @@ JNIEXPORT jint JNICALL Java_io_github_itolkien_captionass_AssSession_renderNativ
     return images ? 1 : 2;
 }
 
-JNIEXPORT void JNICALL Java_io_github_itolkien_captionass_AssSession_invalidateNative(
+JNIEXPORT void JNICALL Java_app_morphe_libass_AssSession_invalidateNative(
     JNIEnv *env, jclass cls, jlong handle) {
     (void)env;
     (void)cls;

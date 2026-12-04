@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * Copyright (c) 2026 itolkien
  */
-package io.github.itolkien.captionass;
+package app.morphe.libass;
 
 import android.graphics.Bitmap;
 import java.io.IOException;

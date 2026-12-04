@@ -12,7 +12,7 @@ clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -ffunction-sec
     -I "$project/build/source-first/include" "$project/tests/compositor_test.c" -o "$project/build/compositor-test"
 ASAN_OPTIONS=detect_leaks=0 "$project/build/compositor-test"
 
-javac --release 11 -cp "$ANDROID_HOME/platforms/android-36/android.jar" -d "$project/build/classes" -h "$project/build/jni" "$project/src/main/java/io/github/itolkien/captionass/AssSession.java" "$project/tests/ApiTest.java"
+javac --release 11 -cp "$ANDROID_HOME/platforms/android-36/android.jar" -d "$project/build/classes" -h "$project/build/jni" "$project/src/main/java/app/morphe/libass/AssSession.java" "$project/tests/ApiTest.java"
 java -ea -cp "$project/build/classes:$ANDROID_HOME/platforms/android-36/android.jar" ApiTest
 python -m unittest discover -s "$project/tests" -p "test_*.py"
 python "$project/tools/verify.py" --sdk "$ANDROID_HOME"

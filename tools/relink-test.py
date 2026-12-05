@@ -28,7 +28,9 @@ def main():
     content = path.read_text()
     if content.count(original) != 1:
         raise ValueError("Pinned FriBidi version declaration changed")
-    path.write_text(content.replace(original, original + '  "caption-ass-relink-proof\\n"\n'))
+    # libass.so is linked with --gc-sections, so the marker must be retained.
+    marker = '__attribute__((used, retain)) static const char relink_proof[] = "caption-ass-relink-proof";\n'
+    path.write_text(content.replace(original, marker + original))
     tools = ndk / "toolchains/llvm/prebuilt/linux-x86_64/bin"
     compilers = dict(zip(ABIS, ("aarch64-linux-android23-clang", "armv7a-linux-androideabi23-clang",
                                 "i686-linux-android23-clang", "x86_64-linux-android23-clang")))

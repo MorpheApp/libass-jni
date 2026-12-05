@@ -71,6 +71,78 @@ def normalize_cmake_flags(recipe):
     recipe.write_text(content.replace(original, replacement))
 
 
+# Only the libass API is exported from libass.so. The bundled libraries were
+# linked whole and exported every public symbol, which kept all of them alive
+# through --gc-sections even though nothing outside libass calls them.
+LIBASS_EXPORTS = "{\n  global:\n    ass_*;\n  local:\n    *;\n};\n"
+
+# Subtitle and Android system fonts are TrueType/OpenType (glyf or CFF). The
+# other font format drivers and the SDF/SVG renderers are never used by libass.
+FREETYPE_UNUSED_MODULES = (
+    "t1_driver_class", "t1cid_driver_class", "pfr_driver_class", "t42_driver_class",
+    "winfnt_driver_class", "pcf_driver_class", "bdf_driver_class",
+    "ft_sdf_renderer_class", "ft_bitmap_sdf_renderer_class", "ft_svg_renderer_class",
+)
+
+# HarfBuzz APIs and table support that libass does not use. libass shapes with
+# its own FreeType-backed glyph functions, so drawing, painting, color and
+# bitmap glyph support are not needed. Shaping features are unchanged.
+HARFBUZZ_SIZE_DEFINES = (
+    "HB_OPTIMIZE_SIZE",
+    "HB_NO_ATEXIT", "HB_NO_BITMAP", "HB_NO_BUFFER_MESSAGE", "HB_NO_BUFFER_SERIALIZE",
+    "HB_NO_BUFFER_VERIFY", "HB_NO_COLOR", "HB_NO_DRAW", "HB_NO_FACE_COLLECT_UNICODES",
+    "HB_NO_GETENV", "HB_NO_LAYOUT_COLLECT_GLYPHS", "HB_NO_LAYOUT_FEATURE_PARAMS",
+    "HB_NO_MATH", "HB_NO_META", "HB_NO_MMAP", "HB_NO_NAME", "HB_NO_OPEN",
+    "HB_NO_OT_FONT_GLYPH_NAMES", "HB_NO_SETLOCALE", "HB_NO_STYLE",
+)
+
+
+def normalize_libass_link(recipe):
+    # Export only ass_* and fold identical code, so unreferenced code in the
+    # bundled static libraries can be removed by the linker.
+    original = '"-Wl,--no-whole-archive"\n        z)'
+    replacement = original + (
+        "\ntarget_link_options(${CMAKE_PROJECT_NAME} PRIVATE"
+        ' "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/libass.map" -Wl,--icf=safe)'
+    )
+    content = recipe.read_text()
+    if replacement not in content:
+        if content.count(original) != 1:
+            raise ValueError("Pinned libass link recipe changed")
+        content = content.replace(original, replacement)
+        recipe.write_text(content)
+    (recipe.parent / "libass.map").write_text(LIBASS_EXPORTS)
+
+
+def normalize_freetype_modules(header):
+    lines = header.read_text().splitlines(keepends=True)
+    kept = [l for l in lines if not any(f", {m} )" in l for m in FREETYPE_UNUSED_MODULES)]
+    if len(lines) - len(kept) not in (0, len(FREETYPE_UNUSED_MODULES)):
+        raise ValueError("Pinned FreeType module list changed")
+    if len(kept) == len(lines) and not any("tt_driver_class" in l for l in lines):
+        raise ValueError("Pinned FreeType module list changed")
+    header.write_text("".join(kept))
+
+
+def normalize_harfbuzz(recipe):
+    # Size-optimized HarfBuzz without the unused APIs above. The subset, raster,
+    # vector and GPU libraries are not linked into libass.so, so skip them.
+    original = "    CMAKE_ARGS ${EXTERNAL_PROJECT_CMAKE_ARGS}\n)"
+    defines = " ".join("-D" + d for d in HARFBUZZ_SIZE_DEFINES)
+    replacement = (
+        "    CMAKE_ARGS ${EXTERNAL_PROJECT_CMAKE_ARGS}\n"
+        f'        "-DCMAKE_CXX_FLAGS=${{CMAKE_CXX_FLAGS}} {defines}"\n'
+        "        -DCMAKE_CXX_FLAGS_RELEASE=-Os\n"
+        "        -DHB_BUILD_SUBSET=OFF -DHB_BUILD_RASTER=OFF -DHB_BUILD_VECTOR=OFF -DHB_BUILD_GPU=OFF\n)"
+    )
+    content = recipe.read_text()
+    if replacement in content:
+        return
+    if content.count(original) != 1:
+        raise ValueError("Pinned HarfBuzz recipe changed")
+    recipe.write_text(content.replace(original, replacement))
+
+
 def normalize_nasm(wrapper):
     # NASM records its input filename in ELF even without debug information.
     # Assemble relative to the source root, preserving absolute output paths.
@@ -113,6 +185,9 @@ def build(ndk, out, cmake, jobs):
         normalize_fribidi(producer / "cmake/fribidi.cmake")
         normalize_cmake_flags(producer / "CMakeLists.txt")
         normalize_nasm(producer / "src/ass/ltnasm.sh")
+        normalize_harfbuzz(producer / "cmake/harfbuzz.cmake")
+        normalize_freetype_modules(producer / "src/freetype/include/freetype/config/ftmodule.h")
+        normalize_libass_link(src / "lib_ass/src/main/cpp/CMakeLists.txt")
         for name, script in (("unibreak", "autogen.sh"), ("fribidi", "autogen.sh"),
                              ("fontconfig", "autogen.sh"), ("ass", "autogen.sh"),
                              ("expat/expat", "buildconf.sh")):

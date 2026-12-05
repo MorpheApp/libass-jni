@@ -173,6 +173,55 @@ class SourceBuildTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 native.normalize_cmake_flags(recipe)
 
+    def test_libass_exports_only_its_api(self):
+        import native
+        with tempfile.TemporaryDirectory() as directory:
+            recipe = Path(directory) / "CMakeLists.txt"
+            recipe.write_text('target_link_libraries(ass\n        "-Wl,--whole-archive" ass "-Wl,--no-whole-archive"\n        z)')
+            native.normalize_libass_link(recipe)
+            result = recipe.read_text()
+            self.assertIn("--version-script=${CMAKE_CURRENT_SOURCE_DIR}/libass.map", result)
+            self.assertIn("global:\n    ass_*;", (Path(directory) / "libass.map").read_text())
+            native.normalize_libass_link(recipe)
+            self.assertEqual(recipe.read_text(), result)
+            recipe.write_text("changed recipe")
+            with self.assertRaises(ValueError):
+                native.normalize_libass_link(recipe)
+
+    def test_freetype_keeps_only_sfnt_font_modules(self):
+        import native
+        with tempfile.TemporaryDirectory() as directory:
+            header = Path(directory) / "ftmodule.h"
+            kept = ["autofit_module_class", "tt_driver_class", "cff_driver_class", "psaux_module_class",
+                    "psnames_module_class", "pshinter_module_class", "sfnt_module_class",
+                    "ft_smooth_renderer_class", "ft_raster1_renderer_class"]
+            names = kept + list(native.FREETYPE_UNUSED_MODULES)
+            header.write_text("".join(f"FT_USE_MODULE( FT_Module_Class, {n} )\n" for n in names))
+            native.normalize_freetype_modules(header)
+            result = header.read_text()
+            self.assertEqual(result, "".join(f"FT_USE_MODULE( FT_Module_Class, {n} )\n" for n in kept))
+            native.normalize_freetype_modules(header)
+            self.assertEqual(header.read_text(), result)
+            header.write_text("FT_USE_MODULE( FT_Driver_ClassRec, t1_driver_class )\n")
+            with self.assertRaises(ValueError):
+                native.normalize_freetype_modules(header)
+
+    def test_harfbuzz_is_built_for_size(self):
+        import native
+        with tempfile.TemporaryDirectory() as directory:
+            recipe = Path(directory) / "harfbuzz.cmake"
+            recipe.write_text("ExternalProject_Add(ep_harfbuzz\n    CMAKE_ARGS ${EXTERNAL_PROJECT_CMAKE_ARGS}\n)\n")
+            native.normalize_harfbuzz(recipe)
+            result = recipe.read_text()
+            self.assertIn("-DHB_NO_DRAW", result)
+            self.assertIn("-DCMAKE_CXX_FLAGS_RELEASE=-Os", result)
+            self.assertIn("-DHB_BUILD_SUBSET=OFF", result)
+            native.normalize_harfbuzz(recipe)
+            self.assertEqual(recipe.read_text(), result)
+            recipe.write_text("changed recipe")
+            with self.assertRaises(ValueError):
+                native.normalize_harfbuzz(recipe)
+
     def test_nasm_objects_do_not_embed_build_root(self):
         import native
         import shutil

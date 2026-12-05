@@ -54,6 +54,8 @@ def main():
         libraries[3] = install / "lib/libfribidi.a"
         command = [str(tools / compilers[abi]), "-shared", "-Wl,-soname,libass.so",
                    "-Wl,-z,max-page-size=16384", "-Wl,--no-undefined",
+                   "-Wl,--gc-sections", "-Wl,--icf=safe",
+                   "-Wl,--version-script=" + str(native / "source/lib_ass/src/main/cpp/libass.map"),
                    str(base / "CMakeFiles/ass.dir/Ass.c.o"), "-Wl,--whole-archive"]
         subprocess.run(command + [str(p) for p in libraries] + ["-Wl,--no-whole-archive",
                        "-lz", "-lm", "-ldl", "-o", str(modified)], check=True)

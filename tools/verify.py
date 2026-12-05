@@ -99,6 +99,11 @@ def main():
                 assert end % 16384 == 0 or any(
                     int(l[2], 16) + int(l[5], 16) == end for l in loads
                 ), "RELRO shares writable tail"
+            if f.name == "libass.so":
+                defined = re.findall(r"^\S*\s+[A-Za-z]\s+(\S+)$",
+                                     run("nm", "-D", "--defined-only", str(f)), re.M)
+                extra = [name for name in defined if not name.startswith("ass_")]
+                assert not extra, f"libass.so exports non-libass symbols: {extra[:10]}"
             if f.name == "libcaption_ass_bridge.so":
                 symbols = run("nm", "-D", str(f))
                 assert set(re.findall(r"\b(Java_\w+)\b", symbols)) == expected

@@ -31,7 +31,7 @@ Private local APK patching is separate from distributing the resulting APK.
 
 ## Rebuild and relink
 
-The README builds the locked source graph with NDK r28c (28.2.13676358) and SDK CMake 3.22.1. `tools/native.py` restores the upstream producer recipe and submodules without its Java/Kotlin wrappers. It omits unused tools and configuration installation, normalizes build paths and timestamps, and preserves the native feature configuration. The adjustments are included in that script.
+The README builds the locked source graph with NDK r28c (28.2.13676358) and SDK CMake 3.22.1. `tools/native.py` restores the upstream producer recipe and submodules without its Java/Kotlin wrappers. It omits unused tools and configuration installation and normalizes build paths and timestamps. To reduce size, `libass.so` exports only the `ass_*` API so the linker can drop unused code, FreeType is built with only its TrueType/OpenType font drivers, and HarfBuzz is optimized for size without APIs that libass does not call. The adjustments are included in that script.
 
 To modify FriBidi, edit `build/source-first/source/lib_ass/src/main/cpp/libass-cmake/src/fribidi`. The command below demonstrates rebuilding a modified copy, relinking `libass.so` and linking the JNI bridge against it on all four ABIs:
 

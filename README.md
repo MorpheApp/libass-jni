@@ -25,7 +25,7 @@ python tools/package.py --out build/packages
 python tests/check_package.py build/packages
 ```
 
-Checks cover all four ABIs, native linkage, JNI symbols, 16 KB alignment and byte-for-byte agreement between two builds. Host tests cover input validation, missing-library handling, compositing, clipping and integer limits. Portable C tests run under ASan/UBSan. LeakSanitizer is disabled on hosts with ptrace restrictions; these tests do not establish native leak safety.
+Checks cover all four ABIs, native linkage, JNI symbols, `libass.so` exporting only the libass API, 16 KB alignment and byte-for-byte agreement between two builds. Host tests cover input validation, missing-library handling, compositing, clipping and integer limits. Portable C tests run under ASan/UBSan. LeakSanitizer is disabled on hosts with ptrace restrictions; these tests do not establish native leak safety.
 
 Packaging creates versioned binary and source archives with `SHA256SUMS`. See [distribution](DISTRIBUTION.md) for release contents, relinking and reproducibility limits.
 
@@ -73,6 +73,6 @@ Call `invalidateFrame()` after replacing or clearing the target bitmap. `UNCHANG
 
 Frames are limited to 8192 pixels per dimension and 8 Mi pixels total, including 4K UHD. Script, font, event and composition limits reduce resource use but do not sandbox libass or impose an execution-time limit. A native crash cannot be recovered through Java error handling.
 
-System, embedded and supplied fonts are supported. Missing fonts can change layout. Video color-matrix compensation and HDR matching are not implemented.
+System, embedded and supplied fonts are supported in TrueType and OpenType (including CFF) formats; Type 1, CID, PFR, Windows FNT, PCF and BDF fonts are not. Missing fonts can change layout. Video color-matrix compensation and HDR matching are not implemented.
 
 The original bridge and project code are copyright © 2026 itolkien and licensed under [GPLv3](LICENSE). Native dependencies retain their own licenses; see [licenses](LICENSES_THIRD_PARTY.md) and [distribution requirements](DISTRIBUTION.md).
